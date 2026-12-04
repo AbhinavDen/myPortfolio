@@ -1,0 +1,300 @@
+{
+  "$schema": "./portfolio.schema.json",
+  "profile": {
+    "name": "Abhinav",
+    "location": "Sweden",
+    "intro": "Computer Science student with hands-on experience building data pipelines, scalable backend systems and full-stack applications.",
+    "email": "bestabhinav97@gmail.com",
+    "github": "https://github.com/bestabhinav97",
+    "linkedin": "https://www.linkedin.com/in/abhinav-srinivasan-081b80218",
+    "cvUrl": "/cv.pdf"
+  },
+  "site": {
+    "title": "Abhinav — Data systems & software",
+    "description": "Computer Science student and engineer based in Sweden. Explore full-stack applications, backend systems, and data engineering work.",
+    "footer": "Built with intention."
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "/#home"
+    },
+    {
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "label": "Projects & Work",
+      "href": "/#work"
+    },
+    {
+      "label": "Experience",
+      "href": "/#experience"
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact"
+    }
+  ],
+  "hero": {
+    "greeting": "Hi, I’m",
+    "name": "Abhinav.",
+    "headline": "I build data systems\n& software.",
+    "portrait": "/images/portrait.jpg",
+    "portraitAlt": "Abhinav taking a mirror portrait, wearing a dark jacket.",
+    "portraitLabel": "A little curiosity. A lot of building.",
+    "sticker": "Always learning.\nAlways building.",
+    "disciplines": ["Data engineering", "Backend", "Full stack", "DevOps"]
+  },
+  "work": {
+    "title": "Selected",
+    "titleAccent": "work.",
+    "intro": "Ideas turned into working software.\nA selection of things I’ve built."
+  },
+  "about": {
+    "heading": "backend is easier than frontend",
+    "headingAccent": "PROVE ME WRONG!",
+    "lead": "I like understanding how things work.\nThen making them work better.",
+    "paragraphs": [
+      "I’m Abhinav, a Computer Science student based in Sweden. My work sits at the intersection of data engineering, backend development and full-stack software.",
+      "Was not really a fan of coding at first, but then when I started keeping my hands on data engineering, it really got me hooked in it. Building piplines, diagnosing what went wrong is my bread and butter.",
+      "I’m drawn to the parts that connect everything: the pipeline that delivers the right data, the API that makes it useful, and the interface that makes it clear."
+    ],
+    "facts": [
+      {
+        "label": "Studying",
+        "value": "Computer Science"
+      },
+      {
+        "label": "Based in",
+        "value": "Sweden"
+      }
+    ]
+  },
+  "experienceSection": {
+    "title": "Learning by",
+    "titleAccent": "doing.",
+    "intro": "Real systems. Real challenges.\nA growing engineering practice."
+  },
+  "experience": [
+    {
+      "company": "NP Nilson",
+      "role": "Data Engineering / IT Intern",
+      "period": "July 2026 — Present",
+      "summary": "Working where operational data becomes useful information. Building and orchestrating enterprise data workflows, from ingestion through transformation to the warehouse.",
+      "highlights": [
+        "Developing enterprise ETL pipelines with Apache Hop and orchestrating workflows with Apache Airflow.",
+        "Building PostgreSQL data warehouse models and dbt transformations.",
+        "Integrating REST APIs with incremental loading and parallel data processing.",
+        "Working with Docker-based infrastructure and CI/CD automation using Gitea Actions."
+      ],
+      "technologies": [
+        "Apache Airflow",
+        "Apache Hop",
+        "PostgreSQL",
+        "dbt",
+        "Docker",
+        "Gitea Actions"
+      ],
+      "current": true
+    }
+  ],
+  "skillsSection": {
+    "title": "Built with",
+    "titleAccent": "these.",
+    "intro": "The tools I work with.\nAnd a few I’m still exploring."
+  },
+  "skills": [
+    {
+      "title": "Data engineering",
+      "icon": "workflow",
+      "items": [
+        "Apache Airflow",
+        "Apache Hop",
+        "dbt",
+        "ETL / ELT",
+        "Data Warehousing"
+      ],
+      "learning": "Currently learning Apache Spark & Hadoop"
+    },
+    {
+      "title": "Backend",
+      "icon": "server",
+      "items": ["Node.js", "Express", "Python", "REST APIs"]
+    },
+    {
+      "title": "Frontend",
+      "icon": "code",
+      "items": ["React", "TypeScript", "JavaScript", "Tailwind CSS"]
+    },
+    {
+      "title": "Databases",
+      "icon": "database",
+      "items": ["PostgreSQL", "IBM Db2", "MongoDB", "Redis", "SQL"]
+    },
+    {
+      "title": "Infrastructure & DevOps",
+      "icon": "terminal",
+      "items": [
+        "Docker",
+        "Linux",
+        "Nginx",
+        "Git",
+        "GitHub Actions",
+        "Gitea Actions",
+        "CI / CD"
+      ]
+    }
+  ],
+  "contact": {
+    "heading": "Let’s build",
+    "headingAccent": "something.",
+    "intro": "Have an idea, an opportunity, or just a hello?\nI’d love to hear from you."
+  },
+  "projects": [
+    {
+      "id": "01",
+      "slug": "shoply",
+      "title": "Shoply",
+      "subtitle": "A complete shopping experience.",
+      "description": "A full-stack e-commerce platform connecting product discovery, a customer storefront and store administration.",
+      "categories": ["Full Stack", "Backend", "DevOps"],
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "thumbnail": "/images/projects/shoply.webp",
+      "imageAlt": "Shoply storefront showing product categories, catalog filters and a collection of shoes.",
+      "githubUrl": "https://github.com/AbhinavDen/Shoply",
+      "liveUrl": "https://shoply-swe.duckdns.org",
+      "overview": "Shoply brings a React storefront together with a modular Express backend and PostgreSQL. The project spans the customer shopping experience and the operational tools needed to manage a store.",
+      "features": [
+        "Product catalog with category filtering and search",
+        "Customer accounts, saved addresses and shopping carts",
+        "Store administration and user management",
+        "Order management and sandbox payment integration"
+      ],
+      "architecture": [
+        {
+          "title": "Storefront",
+          "body": "A React application built with Vite presents the catalog and account experience."
+        },
+        {
+          "title": "Application layer",
+          "body": "A modular Express monolith handles business logic and exposes the application API."
+        },
+        {
+          "title": "Persistence & delivery",
+          "body": "PostgreSQL stores application data. Docker, Nginx and GitHub Actions support the deployment workflow."
+        }
+      ],
+      "implementation": [
+        {
+          "title": "Administrative account controls",
+          "body": "The public repository documents role-aware user administration, session revocation and account deletion rules. Account mutations recheck the active administrator session inside a transaction."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Keep related operations consistent",
+          "body": "Account changes use database transactions, and competing administrator role changes are serialized so the store retains an administrator."
+        }
+      ],
+      "featured": true,
+      "published": true,
+      "accent": "#e7aa7d"
+    },
+    {
+      "id": "02",
+      "slug": "rently",
+      "title": "Rently",
+      "subtitle": "A clearer view of rental management.",
+      "description": "A rental management platform for landlords and invited tenants, bringing properties, rooms and rent records into one place.",
+      "categories": ["Full Stack", "Backend", "DevOps"],
+      "technologies": ["React", "Node.js", "Express", "MongoDB", "Docker"],
+      "thumbnail": "/images/projects/rently.webp",
+      "imageAlt": "Rently landlord dashboard with properties, room occupancy and rent collection summaries.",
+      "githubUrl": "https://github.com/bestabhinav97/Rently2.0",
+      "liveUrl": "https://rently-swe.duckdns.org",
+      "overview": "Rently organizes rental operations around properties, rooms and tenancies. A landlord dashboard provides an overview of occupancy and monthly rent, while invited tenants can access their payment portal and tenancy history.",
+      "features": [
+        "Property and room management with occupancy information",
+        "Invitation-based tenant registration",
+        "Monthly rent bills, landlord reports and tenant payment history",
+        "Archived tenancies with preserved financial records"
+      ],
+      "architecture": [
+        {
+          "title": "Two connected experiences",
+          "body": "React provides landlord management screens and an invited tenant portal."
+        },
+        {
+          "title": "Rental operations API",
+          "body": "Express handles properties, rooms, tenancies and rent records."
+        },
+        {
+          "title": "Transactional document storage",
+          "body": "MongoDB stores rental records. A replica set is required to support the application’s transactions."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Preserve history through change",
+          "body": "Move-out archives the tenancy and releases the room while keeping payment history and receipts available. Former tenants can accept a new invitation using the same account."
+        }
+      ],
+      "featured": false,
+      "published": true,
+      "accent": "#c4bbeb"
+    },
+    {
+      "id": "03",
+      "slug": "booking",
+      "title": "Booking Application",
+      "subtitle": "A better way to book a stay.",
+      "description": "A full-stack hotel booking application with room listings, reservations, authentication and payment integration.",
+      "categories": ["Full Stack", "Backend"],
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Supabase",
+        "Stripe"
+      ],
+      "thumbnail": "/images/projects/booking.webp",
+      "imageAlt": "Aurora hotel website with room and guest selection and a prominent booking control.",
+      "githubUrl": "https://github.com/bestabhinav97/ProjectBooking2.0",
+      "liveUrl": "https://booking-swe.duckdns.org",
+      "overview": "A hotel booking platform bringing together a React frontend, a Node.js and Express backend, PostgreSQL through Supabase, and Stripe payment processing. The supplied live application is branded Aurora.",
+      "features": [
+        "Hotel room listings and room reservations",
+        "JWT authentication and role-based authorization",
+        "Stripe payment integration",
+        "Administration dashboard"
+      ],
+      "architecture": [
+        {
+          "title": "Booking interface",
+          "body": "React and Vite provide the hotel browsing and booking experience."
+        },
+        {
+          "title": "Backend services",
+          "body": "Node.js and Express serve the application API with JWT authentication and role-based access."
+        },
+        {
+          "title": "Data & payments",
+          "body": "Supabase and PostgreSQL support application data, with Stripe handling payment integration."
+        }
+      ],
+      "attribution": "Developed as Project Booking 2.0, Group 12.",
+      "featured": false,
+      "published": true,
+      "accent": "#b3c5b8"
+    }
+  ]
+}

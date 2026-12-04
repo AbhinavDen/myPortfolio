@@ -1,0 +1,275 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Abhinav's portfolio content",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "site",
+    "navigation",
+    "hero",
+    "work",
+    "about",
+    "experienceSection",
+    "experience",
+    "skillsSection",
+    "skills",
+    "contact",
+    "projects"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "location", "intro"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text" },
+        "location": { "$ref": "#/definitions/text" },
+        "intro": { "$ref": "#/definitions/text" },
+        "email": {
+          "type": "string",
+          "pattern": "^$|^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "github": { "$ref": "#/definitions/link" },
+        "linkedin": { "$ref": "#/definitions/link" },
+        "cvUrl": {
+          "type": "string",
+          "pattern": "^$|^/[^\\s]+\\.pdf$",
+          "description": "PDF path relative to public/, e.g. /cv.pdf. Empty or omitted hides downloads."
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "description", "footer"],
+      "properties": {
+        "title": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "footer": { "$ref": "#/definitions/text" }
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "href"],
+        "properties": {
+          "label": { "$ref": "#/definitions/text" },
+          "href": {
+            "enum": ["/#home", "/#about", "/#work", "/#experience", "/#contact"]
+          }
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "greeting",
+        "name",
+        "headline",
+        "portrait",
+        "portraitAlt",
+        "portraitLabel",
+        "sticker",
+        "disciplines"
+      ],
+      "properties": {
+        "greeting": { "$ref": "#/definitions/text" },
+        "name": { "$ref": "#/definitions/text" },
+        "headline": { "$ref": "#/definitions/text" },
+        "portrait": { "$ref": "#/definitions/asset" },
+        "portraitAlt": { "$ref": "#/definitions/text" },
+        "portraitLabel": { "$ref": "#/definitions/text" },
+        "sticker": { "$ref": "#/definitions/text" },
+        "disciplines": { "$ref": "#/definitions/textList" }
+      }
+    },
+    "work": { "$ref": "#/definitions/sectionHeading" },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heading", "headingAccent", "lead", "paragraphs", "facts"],
+      "properties": {
+        "heading": { "$ref": "#/definitions/text" },
+        "headingAccent": { "$ref": "#/definitions/text" },
+        "lead": { "$ref": "#/definitions/text" },
+        "paragraphs": { "$ref": "#/definitions/textList" },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "$ref": "#/definitions/text" },
+              "value": { "$ref": "#/definitions/text" }
+            }
+          }
+        }
+      }
+    },
+    "experienceSection": { "$ref": "#/definitions/sectionHeading" },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "company",
+          "role",
+          "period",
+          "summary",
+          "highlights",
+          "technologies"
+        ],
+        "properties": {
+          "company": { "$ref": "#/definitions/text" },
+          "role": { "$ref": "#/definitions/text" },
+          "period": { "$ref": "#/definitions/text" },
+          "summary": { "$ref": "#/definitions/text" },
+          "highlights": { "$ref": "#/definitions/textList" },
+          "technologies": { "$ref": "#/definitions/textList" },
+          "current": { "type": "boolean" }
+        }
+      }
+    },
+    "skillsSection": { "$ref": "#/definitions/sectionHeading" },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "icon", "items"],
+        "properties": {
+          "title": { "$ref": "#/definitions/text" },
+          "icon": {
+            "enum": ["workflow", "server", "code", "database", "terminal"]
+          },
+          "items": { "$ref": "#/definitions/textList" },
+          "learning": { "type": "string" }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heading", "headingAccent", "intro"],
+      "properties": {
+        "heading": { "$ref": "#/definitions/text" },
+        "headingAccent": { "$ref": "#/definitions/text" },
+        "intro": { "$ref": "#/definitions/text" }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/project" }
+    }
+  },
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "textList": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+    "link": {
+      "type": "string",
+      "pattern": "^$|^https://[^\\s]+$",
+      "description": "Use a full https URL. Omit or leave empty to hide the link."
+    },
+    "asset": {
+      "type": "string",
+      "pattern": "^/[^\\s]+$",
+      "description": "Local path relative to public/, starting with /."
+    },
+    "sectionHeading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "titleAccent", "intro"],
+      "properties": {
+        "title": { "$ref": "#/definitions/text" },
+        "titleAccent": { "$ref": "#/definitions/text" },
+        "intro": { "$ref": "#/definitions/text" }
+      }
+    },
+    "technicalSections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "body"],
+        "properties": {
+          "title": { "$ref": "#/definitions/text" },
+          "body": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "picture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt"],
+      "properties": {
+        "src": { "$ref": "#/definitions/asset" },
+        "alt": { "$ref": "#/definitions/text" },
+        "caption": { "type": "string" }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "slug", "title", "published"],
+      "if": { "properties": { "published": { "const": true } } },
+      "then": {
+        "required": [
+          "subtitle",
+          "description",
+          "categories",
+          "technologies",
+          "thumbnail",
+          "imageAlt",
+          "featured",
+          "accent"
+        ]
+      },
+      "properties": {
+        "id": { "$ref": "#/definitions/text" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "$ref": "#/definitions/text" },
+        "subtitle": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["Full Stack", "Data Engineering", "Backend", "DevOps"]
+          }
+        },
+        "technologies": { "$ref": "#/definitions/textList" },
+        "thumbnail": { "$ref": "#/definitions/asset" },
+        "imageAlt": { "$ref": "#/definitions/text" },
+        "gallery": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/picture" }
+        },
+        "githubUrl": { "$ref": "#/definitions/link" },
+        "liveUrl": { "$ref": "#/definitions/link" },
+        "overview": { "type": "string" },
+        "features": { "$ref": "#/definitions/textList" },
+        "architecture": { "$ref": "#/definitions/technicalSections" },
+        "architectureDiagrams": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/picture" }
+        },
+        "implementation": { "$ref": "#/definitions/technicalSections" },
+        "decisions": { "$ref": "#/definitions/technicalSections" },
+        "challenges": { "$ref": "#/definitions/technicalSections" },
+        "attribution": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      }
+    }
+  }
+}
