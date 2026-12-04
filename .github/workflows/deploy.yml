@@ -1,0 +1,104 @@
+name: Portfolio CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and publish image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+
+          echo "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" --password-stdin
+
+          docker build \
+            -t ghcr.io/$OWNER/portfolio-frontend:$GITHUB_SHA .
+
+          docker push ghcr.io/$OWNER/portfolio-frontend:$GITHUB_SHA
+
+  deploy:
+    if: ${{ vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.ABHINAVCICD }}
+          KNOWN_HOSTS: ${{ vars.VPS_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          chmod 600 ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy to VPS
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_USER: ${{ vars.VPS_USER }}
+        run: |
+          set -euo pipefail
+
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+
+          ssh -i ~/.ssh/deploy_key \
+            -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes \
+            "$VPS_USER@$VPS_HOST" \
+            bash -s -- "$OWNER" "$GITHUB_SHA" <<'EOF'
+
+          set -euo pipefail
+
+          cd /var/www/myPortfolio
+
+          echo "Fetching release..."
+          git fetch origin main
+          git checkout --detach "$2"
+
+          export GHCR_OWNER="$1"
+          export PORTFOLIO_IMAGE_TAG="$2"
+
+          echo "Pulling Docker image..."
+          docker compose -f compose.prod.yaml pull
+
+          echo "Deploying portfolio..."
+          docker compose -f compose.prod.yaml up \
+            -d --no-build --wait --wait-timeout 120
+
+          echo "Persisting release configuration..."
+          printf 'GHCR_OWNER=%s\nPORTFOLIO_IMAGE_TAG=%s\n' \
+            "$GHCR_OWNER" "$PORTFOLIO_IMAGE_TAG" > .env.tmp
+
+          mv .env.tmp .env
+
+          docker compose -f compose.prod.yaml ps
+
+          echo "Deployment successful: $PORTFOLIO_IMAGE_TAG"
+
+          EOF
