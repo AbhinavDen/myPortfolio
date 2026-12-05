@@ -7,6 +7,7 @@ import ExternalLink from "../components/ui/ExternalLink";
 import Reveal from "../components/ui/Reveal";
 import Contact from "../components/sections/Contact";
 import usePageMeta from "../hooks/usePageMeta";
+import EnterpriseCaseStudy from "../components/projects/EnterpriseCaseStudy";
 import NotFound from "./NotFound";
 
 function TechnicalContent({
@@ -169,5 +170,5 @@ function ProjectContent({ project }: { project: Project }) {
 export default function ProjectDetails() {
   const { slug } = useParams();
   const project = publishedProjects.find((item) => item.slug === slug);
-  return project ? <ProjectContent project={project} /> : <NotFound />;
+  return project ? project.caseStudy === "enterprise" ? <EnterpriseCaseStudy project={project} /> : <ProjectContent project={project} /> : <NotFound />;
 }

@@ -6,6 +6,7 @@ import { MotionConfig } from "motion/react";
 import App from "../src/App";
 import { config } from "../src/data/config";
 import { publishedProjects } from "../src/data/projects";
+import EnterpriseCaseStudy from "../src/components/projects/EnterpriseCaseStudy";
 import ProjectCard from "../src/components/projects/ProjectCard";
 
 afterEach(cleanup);
@@ -48,18 +49,18 @@ describe("Portfolio visitor journeys", () => {
     }
   });
 
-  it("filters projects, handles an empty category and restores all projects", async () => {
+  it("filters data engineering projects and restores all projects", async () => {
     const user = userEvent.setup();
     renderPage();
     await user.click(screen.getByRole("button", { name: "Data Engineering" }));
-    expect(await screen.findByText("More work is taking shape.")).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Enterprise Data Warehouse/ })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: /Shoply/ })).toBeNull();
     expect(
       screen
         .getByRole("button", { name: "Data Engineering" })
         .getAttribute("aria-pressed"),
     ).toBe("true");
-    await user.click(screen.getByRole("button", { name: "View all projects" }));
+    await user.click(screen.getByRole("button", { name: /All/ }));
     expect(await screen.findByRole("heading", { name: /Shoply/ })).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "DevOps" }));
     expect(await screen.findByRole("heading", { name: /Rently/ })).toBeTruthy();
@@ -79,9 +80,7 @@ describe("Portfolio visitor journeys", () => {
       expect(
         screen.getByRole("heading", { name: "System architecture" }),
       ).toBeTruthy();
-      expect(
-        screen.getByRole("link", { name: /Live demo/ }).getAttribute("href"),
-      ).toBe(project.liveUrl);
+      if (project.liveUrl) expect(screen.getByRole("link", { name: /Live demo/ }).getAttribute("href")).toBe(project.liveUrl);
       expect(
         screen.getByRole("link", { name: "All projects" }).getAttribute("href"),
       ).toBe("/#work");
@@ -128,7 +127,7 @@ describe("Portfolio visitor journeys", () => {
       <MemoryRouter>
         <ProjectCard
           project={{
-            ...publishedProjects[0],
+            ...publishedProjects.find(project => project.slug === "shoply")!,
             githubUrl: undefined,
             liveUrl: undefined,
           }}
@@ -154,5 +153,29 @@ describe("Portfolio visitor journeys", () => {
     );
     expect(write).toHaveBeenCalledWith(config.profile.email);
     expect(screen.getByRole("status").textContent).toBe("Copied!");
+  });
+});
+
+ describe("Enterprise case study", () => {
+  const project = publishedProjects.find(item => item.caseStudy === "enterprise")!;
+  it("opens technical sections and renders the publication boundary", async () => {
+    const user = userEvent.setup();
+    renderPage('/projects/' + project.slug);
+    await screen.findByRole('heading', { level: 1, name: project.title });
+    const heading = screen.getByRole('heading', { name: 'Atomic table swapping' });
+    const summary = heading.closest('summary')!;
+    expect(summary.parentElement!.hasAttribute('open')).toBe(false);
+    await user.click(summary);
+    expect(summary.parentElement!.hasAttribute('open')).toBe(true);
+    expect(screen.getByText('COMMIT \u00b7 new raw')).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Case study sections' }).querySelectorAll('a')).toHaveLength(5);
+    expect(screen.queryByRole('link', { name: /Live demo|Source code/ })).toBeNull();
+  });
+  it("supports removing internal metrics and anonymizing the chunk example", () => {
+    render(<MemoryRouter><EnterpriseCaseStudy project={{ ...project, metrics: [], chunkExample: undefined }} /></MemoryRouter>);
+    expect(screen.queryByText('10M+')).toBeNull();
+    expect(screen.queryByText(/10.8M/)).toBeNull();
+    expect(screen.queryByText(/1.35M/)).toBeNull();
+    expect(screen.getAllByText('RRN range')).toHaveLength(8);
   });
 });

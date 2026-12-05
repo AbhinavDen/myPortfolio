@@ -249,6 +249,55 @@
         "technologies": { "$ref": "#/definitions/textList" },
         "thumbnail": { "$ref": "#/definitions/asset" },
         "imageAlt": { "$ref": "#/definitions/text" },
+        "company": {
+          "$ref": "#/definitions/text"
+        },
+        "year": {
+          "$ref": "#/definitions/text"
+        },
+        "role": {
+          "$ref": "#/definitions/text"
+        },
+        "caseStudy": {
+          "enum": [
+            "enterprise"
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "label"
+            ],
+            "properties": {
+              "value": {
+                "$ref": "#/definitions/text"
+              },
+              "label": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "chunkExample": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "bucket"
+          ],
+          "properties": {
+            "source": {
+              "$ref": "#/definitions/text"
+            },
+            "bucket": {
+              "$ref": "#/definitions/text"
+            }
+          }
+        },
         "gallery": {
           "type": "array",
           "items": { "$ref": "#/definitions/picture" }

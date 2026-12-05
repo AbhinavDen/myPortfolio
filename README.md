@@ -71,3 +71,15 @@ Set absolute production Open Graph image/canonical URLs once the portfolio domai
 ## Content sources
 
 Profile and professional experience use the supplied brief. Project descriptions and stacks use the supplied screenshots and the public [Shoply](https://github.com/AbhinavDen/Shoply), [Rently](https://github.com/bestabhinav97/Rently2.0) and [Booking](https://github.com/bestabhinav97/ProjectBooking2.0) repositories. The three supplied live project URLs returned HTTP 200 on 4 December 2026. Project claims do not include unverified performance figures or private company architecture.
+
+### Enterprise engineering case study
+
+The featured NP Nilson case study is available at `/projects/enterprise-data-warehouse`.
+Its card, role, company, year and technologies are configured in `portfolio.config.json`.
+Before publication, review the project entry's optional `metrics` and `chunkExample`:
+set `metrics` to `[]` (or omit it) to hide the statistic cards; omit `chunkExample`
+to replace the source and bucket counts with generic labels. These fields are
+validated by the configuration schema. The eight-worker diagram remains an
+illustrative example. Technical copy and responsive diagrams live in
+`src/components/projects/EnterpriseCaseStudy.tsx`, with scoped styles in
+`enterprise.css` and a custom SVG thumbnail under `public/images/projects/`.

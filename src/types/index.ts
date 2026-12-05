@@ -15,6 +15,12 @@ export interface Project {
   technologies: string[];
   thumbnail: string;
   imageAlt: string;
+  company?: string;
+  year?: string;
+  role?: string;
+  caseStudy?: "enterprise";
+  metrics?: { value: string; label: string }[];
+  chunkExample?: { source: string; bucket: string };
   gallery?: { src: string; alt: string; caption?: string }[];
   githubUrl?: string;
   liveUrl?: string;

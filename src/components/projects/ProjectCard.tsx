@@ -36,7 +36,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             src={project.thumbnail}
             alt={project.imageAlt}
             width="1600"
-            height={project.slug === "shoply" ? 787 : 746}
+            height={project.caseStudy ? 900 : project.slug === "shoply" ? 787 : 746}
             loading="lazy"
           />
         </div>
@@ -48,7 +48,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <div className="project-heading">
           <div>
             <span className="eyebrow project-category">
-              {project.categories[0]}
+              {project.caseStudy ? "Data Engineering / Enterprise Infrastructure" : project.categories[0]}
             </span>
             <h3>
               <Link to={`/projects/${project.slug}`}>{project.title}</Link>
@@ -63,6 +63,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             <Plus size={24} strokeWidth={1.5} />
           </Link>
         </div>
+        {project.company && <p className="project-company">{project.company} · {project.year}</p>}
         <p>{project.description}</p>
         <ul className="tags" aria-label={`${project.title} technologies`}>
           {project.technologies.map((tech) => (
@@ -81,7 +82,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             </ExternalLink>
           )}
           <Link className="details-link" to={`/projects/${project.slug}`}>
-            Project details <Plus size={14} />
+            {project.caseStudy ? "View Case Study" : "Project details"} <Plus size={14} />
           </Link>
         </div>
       </div>

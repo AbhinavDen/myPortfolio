@@ -44,7 +44,12 @@
     "portraitAlt": "Abhinav taking a mirror portrait, wearing a dark jacket.",
     "portraitLabel": "A little curiosity. A lot of building.",
     "sticker": "Always learning.\nAlways building.",
-    "disciplines": ["Data engineering", "Backend", "Full stack", "DevOps"]
+    "disciplines": [
+      "Data engineering",
+      "Backend",
+      "Full stack",
+      "DevOps"
+    ]
   },
   "work": {
     "title": "Selected",
@@ -120,17 +125,33 @@
     {
       "title": "Backend",
       "icon": "server",
-      "items": ["Node.js", "Express", "Python", "REST APIs"]
+      "items": [
+        "Node.js",
+        "Express",
+        "Python",
+        "REST APIs"
+      ]
     },
     {
       "title": "Frontend",
       "icon": "code",
-      "items": ["React", "TypeScript", "JavaScript", "Tailwind CSS"]
+      "items": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind CSS"
+      ]
     },
     {
       "title": "Databases",
       "icon": "database",
-      "items": ["PostgreSQL", "IBM Db2", "MongoDB", "Redis", "SQL"]
+      "items": [
+        "PostgreSQL",
+        "IBM Db2",
+        "MongoDB",
+        "Redis",
+        "SQL"
+      ]
     },
     {
       "title": "Infrastructure & DevOps",
@@ -153,12 +174,65 @@
   },
   "projects": [
     {
+      "id": "04",
+      "slug": "enterprise-data-warehouse",
+      "title": "Enterprise Data Warehouse & ETL Infrastructure",
+      "subtitle": "From operational data to a dependable warehouse.",
+      "description": "Designed, developed and maintained automated data pipelines for extracting, transforming and integrating enterprise ERP data into a centralized PostgreSQL data warehouse.",
+      "categories": [
+        "Data Engineering",
+        "DevOps"
+      ],
+      "technologies": [
+        "Apache Hop",
+        "IBM Db2",
+        "PostgreSQL",
+        "dbt",
+        "Apache Airflow",
+        "Python",
+        "Docker",
+        "Gitea CI/CD"
+      ],
+      "thumbnail": "/images/projects/enterprise-data-warehouse.svg",
+      "imageAlt": "Parallel ingestion paths connect ERP databases to a central warehouse, with orchestration and deployment layers.",
+      "company": "NP Nilson",
+      "year": "2026",
+      "role": "Data Engineering / IT Intern",
+      "caseStudy": "enterprise",
+      "metrics": [
+        {
+          "value": "≈64",
+          "label": "Source tables"
+        },
+        {
+          "value": "10M+",
+          "label": "Rows in the largest source table"
+        },
+        {
+          "value": "5 minutes",
+          "label": "Selected table refresh interval"
+        }
+      ],
+      "chunkExample": {
+        "source": "≈10.8M records",
+        "bucket": "≈1.35M records"
+      },
+      "overview": "During my 2026 internship at NP Nilson, I contributed to ingestion, transformation, orchestration and deployment workflows within the broader enterprise data platform. This case study focuses on my engineering contributions and the decisions behind them.",
+      "featured": true,
+      "published": true,
+      "accent": "#78dbea"
+    },
+    {
       "id": "01",
       "slug": "shoply",
       "title": "Shoply",
       "subtitle": "A complete shopping experience.",
       "description": "A full-stack e-commerce platform connecting product discovery, a customer storefront and store administration.",
-      "categories": ["Full Stack", "Backend", "DevOps"],
+      "categories": [
+        "Full Stack",
+        "Backend",
+        "DevOps"
+      ],
       "technologies": [
         "React",
         "Node.js",
@@ -214,8 +288,18 @@
       "title": "Rently",
       "subtitle": "A clearer view of rental management.",
       "description": "A rental management platform for landlords and invited tenants, bringing properties, rooms and rent records into one place.",
-      "categories": ["Full Stack", "Backend", "DevOps"],
-      "technologies": ["React", "Node.js", "Express", "MongoDB", "Docker"],
+      "categories": [
+        "Full Stack",
+        "Backend",
+        "DevOps"
+      ],
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Docker"
+      ],
       "thumbnail": "/images/projects/rently.webp",
       "imageAlt": "Rently landlord dashboard with properties, room occupancy and rent collection summaries.",
       "githubUrl": "https://github.com/bestabhinav97/Rently2.0",
@@ -257,7 +341,10 @@
       "title": "Booking Application",
       "subtitle": "A better way to book a stay.",
       "description": "A full-stack hotel booking application with room listings, reservations, authentication and payment integration.",
-      "categories": ["Full Stack", "Backend"],
+      "categories": [
+        "Full Stack",
+        "Backend"
+      ],
       "technologies": [
         "React",
         "Node.js",
